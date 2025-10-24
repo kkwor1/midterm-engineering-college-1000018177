@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Life — Engineering College</title>
+  <meta name="description" content="Clubs, events, and campus life at Engineering College." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Engineering College</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" role="img" aria-label="Menu"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about-programs.html">About & Programs</a></li>
+          <li class="nav-item"><a class="nav-link" href="admissions.html">Admissions</a></li>
+          <li class="nav-item"><a class="nav-link" href="student-life.html">Student Life</a></li>
+          <li class="nav-item"><a class="nav-link" href="registration.html">Registration</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <button id="themeToggle" class="btn btn-outline-light btn-sm" type="button" aria-label="Toggle color theme">
+              <i class="bi bi-moon-stars" aria-hidden="true"></i><span class="ms-2 d-none d-sm-inline">Theme</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="pt-nav">
+    <section class="container py-4">
+      <header class="mb-4">
+        <h1 class="h1">Student Life & News</h1>
+        <p class="lead">Clubs, events, and stories from our campus community.</p>
+      </header>
+
+      <!-- News/Clubs filter (JS interaction #4) -->
+      <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="News filters">
+        <button class="btn btn-outline-primary active" data-news="all" type="button">All</button>
+        <button class="btn btn-outline-primary" data-news="competition" type="button">Competitions</button>
+        <button class="btn btn-outline-primary" data-news="club" type="button">Clubs</button>
+        <button class="btn btn-outline-primary" data-news="event" type="button">Events</button>
+      </div>
+
+      <div id="newsGrid" class="row g-4">
+        <article class="col-12 col-md-6 col-lg-4 news-card" data-type="competition">
+          <div class="card h-100">
+            <img class="card-img-top object-fit-cover"
+                 src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1600&auto=format&fit=crop"
+                 alt="Team presenting their robotics project on stage.">
+            <div class="card-body">
+              <h2 class="h5 card-title">Robotics team wins regional</h2>
+              <p class="card-text">Our Mech-Bots took home first place at the regional robotics challenge.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 news-card" data-type="club">
+          <div class="card h-100">
+            <img class="card-img-top object-fit-cover"
+                 src="https://images.unsplash.com/photo-1510519138101-570d1dca3d66?q=80&w=1600&auto=format&fit=crop"
+                 alt="Students collaborating in a coding club session.">
+            <div class="card-body">
+              <h2 class="h5 card-title">Coding Club: Hack Night</h2>
+              <p class="card-text">Weekly sessions exploring web, AI, and embedded coding projects.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 news-card" data-type="event">
+          <div class="card h-100">
+            <img class="card-img-top object-fit-cover"
+                 src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1600&auto=format&fit=crop"
+                 alt="Crowd at a campus career fair.">
+            <div class="card-body">
+              <h2 class="h5 card-title">Career Fair: 30+ companies</h2>
+              <p class="card-text">Meet recruiters and practice technical interviews.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 news-card" data-type="club">
+          <div class="card h-100">
+            <img class="card-img-top object-fit-cover"
+                 src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop"
+                 alt="Students soldering in an electronics club lab.">
+            <div class="card-body">
+              <h2 class="h5 card-title">Electronics Society</h2>
+              <p class="card-text">From PCB design to IoT builds—join our hands-on workshops.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 news-card" data-type="event">
+          <div class="card h-100">
+            <img class="card-img-top object-fit-cover"
+                 src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?q=80&w=1600&auto=format&fit=crop"
+                 alt="Musicians performing on a small campus stage.">
+            <div class="card-body">
+              <h2 class="h5 card-title">Welcome Week Concert</h2>
+              <p class="card-text">Student bands celebrate the start of the semester.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 news-card" data-type="competition">
+          <div class="card h-100">
+            <img class="card-img-top object-fit-cover"
+                 src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=1600&auto=format&fit=crop"
+                 alt="Students presenting a software demo.">
+            <div class="card-body">
+              <h2 class="h5 card-title">Hackathon finalists</h2>
+              <p class="card-text">Two teams reached the final round of the national hackathon.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 border-top">
+    <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
+      <p class="mb-0">&copy; <span id="year"></span> Engineering College.</p>
+      <a class="small" href="contact.html">Accessibility & Feedback</a>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="btn btn-primary back-to-top" type="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

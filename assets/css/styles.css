@@ -1,0 +1,152 @@
+:root{
+  --brand-primary:#1742cc;
+  --brand-accent:#ffc107;
+  --brand-dark:#0b1d6b;
+  --body-bg:#ffffff;
+  --body-fg:#212529;
+  --hero-fg: var(--body-fg); /* hero text color (adapts by theme) */
+  --focus-ring:0 0 0 .25rem rgba(23,66,204,.35);
+  --space-1:.25rem; --space-2:.5rem; --space-3:1rem; --space-4:1.5rem; --space-5:2rem;
+  --radius-lg:1rem;
+}
+
+[data-theme="dark"]{
+  /* Dark theme: charcoal / navy tones (not black) */
+  --body-bg: #2e476e;       /* page background - charcoal navy */
+  --surface-bg: #243458;    /* surfaces like cards, navbars */
+  --body-fg: #e3efff;       /* readable foreground on dark bg */
+  --brand-primary: #375aee; /* keep accent colors */
+  --brand-dark: #0b2a5a;    /* slightly deeper brand shade */
+  --hero-fg: var(--body-fg); /* hero text should be light in dark theme */
+}
+
+/* ------------------------------------------------------------------
+   Dark-theme surface and utility overrides
+   Ensure light-bg utilities / components don't remain white under dark theme
+   ------------------------------------------------------------------ */
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] .bg-white {
+  background-color: var(--surface-bg) !important;
+  color: var(--body-fg) !important;
+}
+
+/* Make common components use the dark surface so text remains readable */
+[data-theme="dark"] .card,
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .table,
+[data-theme="dark"] .list-group-item,
+[data-theme="dark"] .alert,
+[data-theme="dark"] .ratio,
+[data-theme="dark"] .breadcrumb,
+[data-theme="dark"] .dropdown-menu {
+  background-color: var(--surface-bg) !important;
+  border-color: rgba(255,255,255,0.06) !important;
+  color: var(--body-fg) !important;
+}
+
+/* Tweak subtle text colors so they remain readable on darker surfaces */
+[data-theme="dark"] .text-secondary,
+[data-theme="dark"] .small,
+[data-theme="dark"] .muted {
+  color: rgba(227,239,255,0.72) !important;
+}
+
+/* Ensure lead text inside hero remains correct */
+[data-theme="dark"] .hero .lead {
+  color: var(--hero-fg) !important;
+}
+
+/* Invert Bootstrap utilities that explicitly set white backgrounds */
+[data-theme="dark"] .table.table-striped > :where(tbody) > tr > :where(td, th),
+[data-theme="dark"] .table td,
+[data-theme="dark"] .table th {
+  background-color: transparent;
+  color: var(--body-fg);
+}
+
+/* Optional: keep .btn-outline-light visible in dark theme */
+[data-theme="dark"] .btn-outline-light {
+  color: var(--body-fg);
+  border-color: rgba(255,255,255,0.2);
+}
+
+html,body{height:100%;}
+body{
+  background-color:var(--body-bg);
+  color:var(--body-fg);
+  scroll-behavior:smooth;
+}
+
+.navbar.bg-primary{ background-color: var(--brand-primary) !important; }
+a { color: inherit; }
+a:hover { color: inherit; }
+
+.btn-accent{
+  --bs-btn-bg:var(--brand-accent);
+  --bs-btn-border-color:var(--brand-accent);
+  --bs-btn-hover-bg:#ffca2c;
+  --bs-btn-hover-border-color:#ffca2c;
+  --bs-btn-color:#212529;
+}
+.text-accent{ color: var(--brand-accent) }
+
+.hero{
+  padding-top: 6.5rem; /* space for fixed nav */
+  padding-bottom: 4.5rem;
+  /* gradient fades into the page background so there is no hard dark/white seam
+     where headings or leads might become unreadable */
+  background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand-primary) 70%, var(--body-bg) 100%);
+  color: var(--hero-fg);
+}
+.hero .lead{ color: inherit; }
+.hero-img{ border: 4px solid rgba(255,255,255,.25); }
+
+.pt-nav{ padding-top: 6.5rem; }
+
+.card img.object-fit-cover{ object-fit: cover; }
+/* Make images using the "object-fit-cover" utility render at a consistent size */
+.news-card .card-img-top.object-fit-cover,
+.card .card-img-top.object-fit-cover,
+.ratio > img.object-fit-cover,
+.hero-img,
+.object-fit-cover {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 9; /* consistent frame for all images */
+  object-fit: cover;    /* crop to fill without distortion */
+}
+
+.skip-link{
+  position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;
+}
+.skip-link:focus{
+  position:fixed;left:1rem;top:1rem;width:auto;height:auto;z-index:2000;background:#fff;color:#000;padding:.5rem .75rem;border-radius:.5rem;
+  box-shadow: var(--focus-ring);
+}
+
+/* Back-to-top button */
+.back-to-top{
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  display: none;
+  border-radius: 999px;
+}
+
+/* Focus styles for better accessibility */
+:focus-visible{
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Optional: use surface color for plain surfaces in dark mode */
+/* [data-theme="dark"] .card,
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .modal-content {
+  background-color: var(--surface-bg);
+  border-color: rgba(255,255,255,0.05);
+} */
+
+/* Utilities */
+.ratio > img.rounded-top{ border-top-left-radius: var(--bs-border-radius) !important; border-top-right-radius: var(--bs-border-radius) !important; }
